@@ -1,0 +1,22 @@
+// Animation subtile de la devise
+document.addEventListener("DOMContentLoaded", () => {
+  const devise = document.getElementById("devise");
+  if (devise) {
+    let words = ["On répare", "On stylise", "On respecte"];
+    let index = 0;
+    setInterval(() => {
+      devise.textContent = words[index];
+      index = (index + 1) % words.length;
+    }, 2500);
+  }
+  
+  // Optionnel : effet de surbrillance sur la devise au survol
+  devise.addEventListener('mouseenter', () => {
+    devise.style.background = "rgba(255,255,240,0.23)";
+    devise.style.color = "#a87c38";
+  });
+  devise.addEventListener('mouseleave', () => {
+    devise.style.background = "rgba(80, 70, 30, 0.19)";
+    devise.style.color = "#fde6a7";
+  });
+});
